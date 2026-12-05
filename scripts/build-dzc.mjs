@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 
 // Build the DZC sibling site from the maintained TraderGrowth source. Never edit
 // the live TGI pages or CNAME, and never expose repository or product-spec files.
+// The sibling homepage has its own preserved source so TGI positioning changes
+// do not overwrite the distinct Daily Zones experience.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.resolve(process.argv[2] || path.join(root, "dzc-preview"));
 if (output === root || root.startsWith(output + path.sep)) throw new Error("Output must be a separate directory.");
@@ -14,7 +16,9 @@ const routes = ["cdza", "cot", "daily-zone-command", "desk", "dzc", "glossary", 
 const sourceFiles = ["index.html", "styles.css", "home.css", "app.js"];
 const copied = [];
 const copyPublic = (relative) => {
-  const source = path.join(root, relative);
+  const source = relative === "index.html"
+    ? path.join(root, "brands/dzc/homepage.html")
+    : path.join(root, relative);
   if (fs.statSync(source).isDirectory()) {
     for (const name of fs.readdirSync(source)) copyPublic(path.join(relative, name));
     return;
@@ -26,7 +30,7 @@ const copyPublic = (relative) => {
   copied.push(relative);
 };
 for (const entry of [...sourceFiles, "assets", ...routes]) copyPublic(entry);
-fs.cpSync(path.join(root, "brands/dzc"), path.join(output, "assets/dzc"), { recursive: true, filter: (name) => !name.endsWith("README.md") });
+fs.cpSync(path.join(root, "brands/dzc"), path.join(output, "assets/dzc"), { recursive: true, filter: (name) => !name.endsWith("README.md") && !name.endsWith("homepage.html") });
 
 for (const relative of copied.filter((name) => name.endsWith(".html"))) {
   const file = path.join(output, relative);

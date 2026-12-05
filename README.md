@@ -1,19 +1,17 @@
 # Trader Growth Institute
 
-Institutional market-intelligence homepage and interactive capital-review tools for TraderGrowth.com.
+Market context and education with Jay Bryan, alongside interactive capital-review tools for TraderGrowth.com.
 
 ## Included
 
-- Interactive Market Pulse for DXY, NAS100, and Gold
-- Combined Daily Zones introduction and five-step Daily Zone Command™ method explorer
-- Jay’s Daily Zones membership invitation followed by an always-visible founder story
-- Switchable Intelligence Briefing instruments
+- A TGI homepage aligned with the YouTube channel: “Read the forces behind price.”
+- Economic context, futures positioning, and chart education, with the free briefing as the primary conversion
+- Responsive founder portrait, keyboard-accessible mobile navigation, and supporting YouTube and Daily Zone Command links
+- Independent DZC homepage source at `brands/dzc/homepage.html`, preserved by `scripts/build-dzc.mjs` so TGI updates do not change its sibling build
 - Dedicated `/newsletter/` conversion route with a three-desk issue explorer, one canonical signup location, Beehiiv-safe embed configuration, and a `/newsletter/welcome/` confirmation route
 - Dedicated `/membership/` route that separates the 46-item Capital Operator Core, recurring operating desk, and independent CDZA™ certification standard
 - Legacy `/member/` redirect for the route printed in *The Daily Zone Command*
 - Interactive Institutional Market Cycle scrubber
-- Four-second homepage slideshows with fade transitions, translucent gold edge arrows, mobile swipes, keyboard navigation, and reduced-motion support
-- Responsive resource carousel
 - Weekly Capital Review at `/weekly-capital-review/` with autosave, export, print, and reset controls
 - CDZA™ Execution Standard at `/cdza/`, grounded in Chapter 24 of *The Daily Zone Command*, with an interactive Compression → Displacement → Zone → Authorization sequence
 - Official CDZA™ Certification Journal at `/cdza/journal/` with a 20-trade ledger, Grade A–F scorecard controls, browser-local autosave, and print/PDF support
@@ -83,7 +81,7 @@ The repository publishes the verified `main` branch to GitHub Pages at `www.trad
 
 The public site is newsletter-first while the paid course is produced:
 
-- Every public acquisition path leads to the free TGI Intelligence Briefing.
+- The homepage’s primary call to action leads to the free TGI Intelligence Briefing; YouTube and DailyZoneCommand.com are supporting education paths.
 - The briefing promises weekly economic context, technical structure, high-impact risk events, and conditional scenarios.
 - `/membership/` is excluded from search indexing and enrollment remains fail-closed.
 - The legacy `/member/` route sends book readers to the newsletter until the complete member experience is ready.
