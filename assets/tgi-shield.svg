@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 112" width="96" height="112" fill="none">
+  <title>Trader Growth Institute</title>
+  <path d="M48 5C37 14 24 18 10 20v39c0 23 17 37 38 48 21-11 38-25 38-48V20C72 18 59 14 48 5Z" fill="#080d0a" stroke="#dfb965" stroke-width="3.5"/>
+  <path d="m36 29-3-11 9 5 6-10 6 10 9-5-3 11H36Z" fill="#dfb965"/>
+  <path d="M36 33h24" stroke="#dfb965" stroke-width="2"/>
+  <text x="48" y="61" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-size="33" font-weight="700" letter-spacing="-1.5" fill="#dfb965">TGI</text>
+  <path d="M33 78v10m15-16v23m15-31v25" stroke="#dfb965" stroke-width="7"/>
+</svg>

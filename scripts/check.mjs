@@ -26,9 +26,9 @@ const pages = [
   "jay/index.html",
 ];
 
-const html = pages.map((path) => fs.readFileSync(path, "utf8")).join("\n");
+const html = [...pages.map((path) => fs.readFileSync(path, "utf8")), fs.readFileSync("brands/dzc/homepage.html", "utf8")].join("\n");
 const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map((match) => match[1]));
-const javascriptFiles = ["app.js", "weekly-capital-review/review.js", "glossary/glossary.js", "cdza/cdza.js", "cdza/journal/journal.js", "newsletter/newsletter.js", "cot/cot.js", "macro/news.js", "membership/config.js", "membership/membership.js"];
+const javascriptFiles = ["app.js", "weekly-capital-review/review.js", "glossary/glossary.js", "cdza/cdza.js", "cdza/journal/journal.js", "newsletter/newsletter.js", "cot/cot.js", "macro/news.js", "tgi-home.js", "membership/config.js", "membership/membership.js"];
 const javascript = javascriptFiles
   .map((path) => fs.readFileSync(path, "utf8"))
   .join("\n");
@@ -118,8 +118,8 @@ if (incorrectBrandLinks.length) {
   throw new Error(`Brand logos do not point to the homepage on: ${incorrectBrandLinks.join(", ")}`);
 }
 
-if (!homepage.includes('<nav class="site-nav" id="site-nav" aria-label="Primary navigation">') || !homepage.includes('<a href="dzc/">Book</a>')) {
-  throw new Error("Homepage primary navigation is missing the DZC book link.");
+if (!homepage.includes('<nav class="site-nav" id="site-nav" aria-label="Primary navigation">') || !homepage.includes('href="https://dailyzonecommand.com/"') || !homepage.includes('href="https://www.youtube.com/@tradergrowth"')) {
+  throw new Error("Homepage navigation is missing its distinct YouTube and Daily Zone Command destinations.");
 }
 
 if (!bookPage.includes('href="https://www.tradergrowth.com/dzc/"') || !bookPage.includes('src="../assets/jay-bryan-dzc-author.webp"') || !bookPage.includes('src="../assets/daily-zone-command-book-transparent.webp"')) {
@@ -137,8 +137,15 @@ if (!javascript.includes("document.body.appendChild(siteNav)") || !javascript.in
 if (!legacyBookPage.includes('url=/dzc/') || !legacyBookPage.includes('window.location.replace("/dzc/"')) {
   throw new Error("The legacy book route does not redirect to /dzc/.");
 }
-for (const requiredPhrase of ["Daily Zones mark areas on the daily chart", "Economic news", "Daily Zones &amp; charts", "Plan your risk"]) {
-  if (!homepage.includes(requiredPhrase)) throw new Error(`Homepage is missing newsletter promise: ${requiredPhrase}`);
+for (const requiredPhrase of ["Read the forces", "behind price.", "The economy", "Positioning", "The chart", "Get the free briefing", "Your weekly market preparation.", "Learn the method behind the charts."]) {
+  if (!homepage.includes(requiredPhrase)) throw new Error(`Homepage is missing approved channel positioning: ${requiredPhrase}`);
+}
+if (!homepage.includes('href="newsletter/"') || !homepage.includes('href="https://www.tradergrowth.com/"') || homepage.includes('src="app.js')) {
+  throw new Error("Homepage must preserve its canonical origin and newsletter path without loading the legacy homepage interactions.");
+}
+const homepageStyles = fs.readFileSync("tgi-home.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+if ((homepageStyles.match(/{/g) || []).length !== (homepageStyles.match(/}/g) || []).length) {
+  throw new Error("TGI homepage CSS braces are unbalanced.");
 }
 for (const requiredPhrase of ["Economic regime", "Technical structure", "High-impact calendar", "Scenarios &amp; invalidation"]) {
   if (!newsletterPage.includes(requiredPhrase)) throw new Error(`Newsletter page is missing issue component: ${requiredPhrase}`);
